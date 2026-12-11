@@ -108,8 +108,7 @@ a:hover {
   top: 0;
   z-index: 1000;
   background-color: var(--bg_surface);
-  box-shadow: var(--shadow_sm);
-  border-bottom: 3px solid var(--accent_yellow);
+  box-shadow: 0 6px 18px rgba(30, 41, 35, 0.12);
 }
 
 .nav_wrapper {
@@ -169,17 +168,37 @@ a:hover {
 }
 
 .nav_cta_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   background-color: var(--accent_pink);
   color: #FFFFFF !important;
   padding: 0.6rem 1.25rem;
   border-radius: var(--radius_md);
   font-weight: 700;
-  transition: background-color var(--transition_fast), transform var(--transition_fast);
+  transition: background-color var(--transition_fast), transform var(--transition_fast), box-shadow var(--transition_fast);
 }
 
 .nav_cta_btn:hover {
   background-color: var(--accent_pink_hover);
   transform: translateY(-2px);
+  box-shadow: var(--shadow_md);
+}
+
+.grabfood_logo {
+  display: block;
+  width: 68px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.nav_cta_btn .grabfood_logo {
+  width: 46px;
+  filter: brightness(0) invert(1);
+}
+
+.grabfood_logo_light {
+  filter: brightness(0) invert(1);
 }
 
 /* Mobile Hamburger Menu */
@@ -317,6 +336,82 @@ a:hover {
   margin-bottom: 0.75rem;
 }
 
+.grab_promo_banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(0, 153, 68, 0.18);
+  border-radius: var(--radius_lg);
+  background: linear-gradient(115deg, rgba(0, 153, 68, 0.1), #FFFFFF 58%, rgba(247, 25, 137, 0.07));
+  box-shadow: var(--shadow_sm);
+}
+
+.grab_promo_badge {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border-radius: 50px;
+  background: #FFFFFF;
+  color: var(--primary_green);
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: var(--shadow_sm);
+}
+
+.grab_promo_badge .grabfood_logo {
+  width: 72px;
+}
+
+.grab_promo_content h2 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+.grab_promo_content p {
+  margin-bottom: 0;
+}
+
+.grab_promo_cta,
+.mobile_grab_sticky {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #00B140;
+  color: #FFFFFF;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: var(--shadow_sm);
+  transition: background-color var(--transition_fast), transform var(--transition_fast), box-shadow var(--transition_fast);
+}
+
+.grab_promo_cta {
+  gap: 0.55rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.grab_promo_cta .grabfood_logo,
+.mobile_grab_sticky .grabfood_logo {
+  width: 66px;
+}
+
+.grab_promo_cta:hover,
+.mobile_grab_sticky:hover {
+  background-color: var(--primary_green);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow_lg);
+}
+
+.mobile_grab_sticky {
+  display: none;
+}
+
 .cards_grid_3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -352,6 +447,10 @@ a:hover {
   background-color: #F0F4F1;
   display: block;
   flex-shrink: 0;
+}
+
+[data-category="delicacies"] .card_img_top {
+  object-position: center top;
 }
 
 .card_body {
@@ -1312,6 +1411,15 @@ a:hover {
     display: flex;
     flex-direction: column;
   }
+
+  .grab_promo_banner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .grab_promo_cta {
+    grid-column: 2;
+    justify-self: start;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1341,6 +1449,57 @@ a:hover {
 
   .cards_grid_4 {
     gap: 1rem;
+  }
+
+  #menu_grid {
+    padding-bottom: 80px;
+  }
+
+  .grab_promo_banner {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .grab_promo_badge {
+    justify-self: start;
+  }
+
+  .grab_promo_cta {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+
+  .mobile_grab_sticky {
+    display: inline-flex;
+    gap: 0.55rem;
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    z-index: 1000;
+    width: 90%;
+    max-width: 360px;
+    min-height: 52px;
+    padding: 0.8rem 1rem;
+    border-radius: 50px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .mobile_grab_sticky.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%);
+    transition-delay: 0s;
+  }
+
+  .mobile_grab_sticky:hover {
+    transform: translate(-50%, -2px);
   }
 
   .branch_toolbar,

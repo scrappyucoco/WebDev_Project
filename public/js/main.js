@@ -37,6 +37,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const grabPromoBanner = document.querySelector('.grab_promo_banner');
+  const mobileGrabSticky = document.querySelector('.mobile_grab_sticky');
+
+  if (grabPromoBanner && mobileGrabSticky && 'IntersectionObserver' in window) {
+    const grabPromoObserver = new IntersectionObserver(([entry]) => {
+      mobileGrabSticky.classList.toggle('is-visible', !entry.isIntersecting);
+    });
+
+    grabPromoObserver.observe(grabPromoBanner);
+  }
+
   /* ------------------------------------------------------------------------
      Module 2: Unified search + category filter (our_menu.html)
      ------------------------------------------------------------------------ */
